@@ -66,6 +66,20 @@ small,
   gap: 8px;
   flex-wrap: wrap;
 }
+@media (min-width: 851px) {
+  header .actions {
+    flex-shrink: 0;
+  }
+  .editor-title {
+    min-width: 0;
+  }
+  .editor-title h1,
+  .editor-title .sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
 .layout {
   display: grid;
   grid-template-columns: minmax(330px, 390px) minmax(0, 1fr);
@@ -615,7 +629,7 @@ aside {
   padding: 9px;
 }
 
-.import-dialog {
+.theme-dialog {
   width: min(560px, calc(100vw - 32px));
   border: 1px solid #444955;
   border-radius: 12px;
@@ -623,10 +637,10 @@ aside {
   color: #d4d7de;
   padding: 22px;
 }
-.import-dialog::backdrop {
+.theme-dialog::backdrop {
   background: #0009;
 }
-.import-dialog h2 {
+.theme-dialog h2 {
   margin: 0 0 8px;
   font-size: 18px;
 }
@@ -667,12 +681,51 @@ aside {
   overflow-wrap: anywhere;
   min-height: 18px;
 }
-.import-dialog .actions {
+.theme-dialog .actions {
   justify-content: flex-end;
 }
 .import-dialog .presets {
   justify-content: flex-start;
   margin: 8px 0;
+}
+.theme-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 12px 0 16px;
+  list-style: none;
+}
+.theme-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.theme-choice {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.theme-choice[aria-current='true'] {
+  border-color: #6b83a6;
+  background: #30394a;
+}
+.theme-choice .sub {
+  display: block;
+}
+.delete-theme:hover {
+  border-color: #a45b62;
+  color: #ffb0b0;
+}
+.empty-themes {
+  padding: 24px;
+}
+.empty-themes h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.storage-error {
+  margin: 12px 24px;
+  color: #ffb0b0;
 }
 .branch-select {
   width: 100%;

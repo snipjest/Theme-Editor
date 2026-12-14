@@ -14,24 +14,31 @@ import {
   toOklch,
   validateTheme,
 } from './theme.js'
+import { readLibrary, saveLibrary } from './themeLibrary.js'
 
-const original = shallowRef(defaultTheme)
-const colors = ref(structuredClone(defaultTheme.colors))
-const syntax = ref(structuredClone(defaultTheme.syntax))
-const branch = ref(defaultTheme.appearance)
+const library = shallowRef(readLibrary())
+const original = computed(
+  () =>
+    library.value.themes.find(({ id }) => id === library.value.activeId)?.theme,
+)
+const colors = ref(structuredClone(original.value?.colors ?? {}))
+const syntax = ref(structuredClone(original.value?.syntax))
+const branch = ref(initialBranch(original.value))
 const search = ref('')
 const scope = ref('all')
 const selected = ref('')
 const status = ref('')
+const storageFailed = ref(false)
 const tokenPanel = ref(null)
 const importDialog = ref(null)
-const themeRevision = ref(0)
+const libraryDialog = ref(null)
+const closeLibraryButton = ref(null)
 
-const name = computed(() => themeName(original.value))
+const name = computed(() => (original.value ? themeName(original.value) : ''))
 const branches = computed(() => Object.keys(syntax.value ?? {}))
 const activeSyntax = computed(() => syntax.value?.[branch.value] ?? {})
 const originalSyntax = computed(
-  () => original.value.syntax?.[branch.value] ?? {},
+  () => original.value?.syntax?.[branch.value] ?? {},
 )
 const codeForeground = computed(
   () =>
@@ -131,8 +138,8 @@ function changeTab(tab) {
 }
 
 function resetState() {
-  colors.value = structuredClone(original.value.colors)
-  syntax.value = structuredClone(original.value.syntax)
+  colors.value = structuredClone(original.value?.colors ?? {})
+  syntax.value = structuredClone(original.value?.syntax)
 }
 
 function resetAll() {
@@ -141,30 +148,82 @@ function resetAll() {
   status.value = 'Исходные цвета восстановлены.'
 }
 
-function loadTheme(theme) {
-  validateTheme(theme)
-  const edited =
+function initialBranch(theme) {
+  if (!theme) return ''
+
+  const modes = Object.keys(theme.syntax ?? {})
+  return modes.includes(theme.appearance)
+    ? theme.appearance
+    : (modes[0] ?? theme.appearance)
+}
+
+function hasEdits() {
+  if (!original.value) return false
+
+  return (
     JSON.stringify(colors.value) !== JSON.stringify(original.value.colors) ||
     JSON.stringify(syntax.value) !== JSON.stringify(original.value.syntax)
-  if (
-    edited &&
-    !window.confirm(
-      'Несохранённые изменения будут заменены новой темой. Продолжить?',
+  )
+}
+
+function confirmSwitch() {
+  return (
+    !hasEdits() ||
+    window.confirm(
+      'При смене темы несохранённые изменения будут потеряны. Продолжить?',
     )
   )
-    return false
+}
 
-  original.value = theme
+function updateLibrary(themes, activeId) {
+  const switched = activeId !== library.value.activeId
+  library.value = { themes, activeId }
+  storageFailed.value = !saveLibrary(library.value)
+  if (!switched) return
+
   resetState()
-  branch.value = branches.value.includes(theme.appearance)
-    ? theme.appearance
-    : (branches.value[0] ?? theme.appearance)
+  branch.value = initialBranch(original.value)
   search.value = ''
   scope.value = 'all'
   selected.value = ''
-  themeRevision.value += 1
-  status.value = 'Загружена тема — ' + name.value
+  status.value = name.value ? 'Открыта тема «' + name.value + '».' : ''
+}
+
+function switchTheme(id) {
+  if (id !== library.value.activeId) {
+    if (!confirmSwitch()) return false
+    updateLibrary(library.value.themes, id)
+  }
   return true
+}
+
+function loadTheme(theme) {
+  validateTheme(theme)
+  const { themes } = library.value
+  const json = JSON.stringify(theme)
+  const existing = themes.find((entry) => JSON.stringify(entry.theme) === json)
+  if (existing) return switchTheme(existing.id)
+  if (!confirmSwitch()) return false
+
+  const id = themes.reduce((max, entry) => Math.max(max, entry.id), 0) + 1
+  updateLibrary([...themes, { id, theme }], id)
+  return true
+}
+
+function openTheme(id) {
+  if (switchTheme(id)) libraryDialog.value.close()
+}
+
+function removeTheme(id, theme) {
+  const { themes, activeId } = library.value
+  const isActive = id === activeId
+  const warning =
+    isActive && hasEdits() ? ' Несохранённые изменения будут потеряны.' : ''
+  if (!window.confirm('Удалить тему «' + themeName(theme) + '»?' + warning)) return
+
+  const remaining = themes.filter((entry) => entry.id !== id)
+  updateLibrary(remaining, isActive ? (remaining[0]?.id ?? null) : activeId)
+  closeLibraryButton.value.focus()
 }
 
 function output() {
@@ -222,25 +281,37 @@ function downloadTheme() {
 
 <template>
   <header>
-    <div>
-      <h1>{{ name }} <span class="title-suffix">/ Theme Editor</span></h1>
-      <div class="sub">
+    <div class="editor-title">
+      <h1 v-if="original" :title="name">
+        {{ name }} <span class="title-suffix">/ Theme Editor</span>
+      </h1>
+      <h1 v-else>Theme Editor</h1>
+      <div v-if="original" class="sub">
         T3 Code · {{ original.appearance }} ·
         {{ Object.keys(colors).length }} UI + {{ syntaxCount }} токенов
         синтаксиса
       </div>
     </div>
     <div class="actions">
+      <button aria-haspopup="dialog" @click="libraryDialog.showModal()">
+        Темы
+      </button>
       <button @click="importDialog.open()">Импорт темы</button>
-      <button @click="resetAll">Сбросить всё</button>
-      <button @click="copyTheme">Копировать JSON</button>
-      <button class="primary" @click="downloadTheme">Скачать JSON</button>
+      <template v-if="original">
+        <button @click="resetAll">Сбросить всё</button>
+        <button @click="copyTheme">Копировать JSON</button>
+        <button class="primary" @click="downloadTheme">Скачать JSON</button>
+      </template>
     </div>
   </header>
 
-  <div class="layout">
+  <p v-if="storageFailed" class="storage-error" role="alert">
+    Не удалось сохранить список тем в браузере. Изменения списка действуют до перезагрузки.
+  </p>
+
+  <div v-if="original" class="layout">
     <TokenPanel
-      :key="themeRevision"
+      :key="library.activeId"
       ref="tokenPanel"
       v-model:search="search"
       v-model:scope="scope"
@@ -267,6 +338,44 @@ function downloadTheme() {
       "
     />
   </div>
+  <section v-else class="empty-themes" aria-labelledby="empty-themes-title">
+    <h2 id="empty-themes-title">Список тем пуст</h2>
+    <p>Импортируй JSON или выбери встроенную тему, чтобы начать редактирование.</p>
+    <button class="primary" @click="importDialog.open()">Импорт темы</button>
+  </section>
+
+  <dialog
+    ref="libraryDialog"
+    class="theme-dialog"
+    aria-labelledby="library-title"
+  >
+    <h2 id="library-title">Темы редактора</h2>
+    <ul v-if="library.themes.length" class="theme-list">
+      <li v-for="{ id, theme } in library.themes" :key="id">
+        <button
+          class="theme-choice"
+          :aria-current="id === library.activeId ? 'true' : undefined"
+          @click="openTheme(id)"
+        >
+          {{ themeName(theme) }}
+          <span v-if="id === library.activeId" class="sub">Текущая тема</span>
+        </button>
+        <button
+          class="delete-theme"
+          :aria-label="'Удалить тему «' + themeName(theme) + '»'"
+          @click="removeTheme(id, theme)"
+        >
+          Удалить
+        </button>
+      </li>
+    </ul>
+    <p v-else class="sub">Импортируй тему, чтобы добавить её в список.</p>
+    <div class="actions">
+      <button ref="closeLibraryButton" autofocus @click="libraryDialog.close()">
+        Закрыть
+      </button>
+    </div>
+  </dialog>
 
   <ThemeImport ref="importDialog" :load="loadTheme" />
 </template>

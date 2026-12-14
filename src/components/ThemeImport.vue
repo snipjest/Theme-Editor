@@ -79,7 +79,7 @@ defineExpose({ open })
 <template>
   <dialog
     ref="dialog"
-    class="import-dialog"
+    class="theme-dialog import-dialog"
     aria-labelledby="import-title"
     @close="request += 1"
   >
