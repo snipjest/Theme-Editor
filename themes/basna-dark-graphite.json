@@ -1,31 +1,31 @@
 {
   "version": 1,
-  "id": "eva-dark-custom",
-  "name": "Eva Dark Custom",
+  "id": "basna-dark-graphite",
+  "name": "Basna Dark - Graphite",
   "appearance": "dark",
   "colors": {
     "canvas": "oklch(0.239802 0.011855 270.883)",
     "chrome": "oklch(0.239802 0.011855 270.883)",
     "toolbar": "oklch(0.239802 0.011855 270.883)",
     "toolbarForeground": "oklch(0.950945 0.013238 262.379)",
-    "toolbarBorder": "oklch(0.323455 0.019661 260.647)",
-    "toolbarControl": "oklch(0.328329 0.015384 263.383)",
+    "toolbarBorder": "oklch(0.32 0.012 270.883)",
+    "toolbarControl": "oklch(0.34 0.013 270.883)",
     "toolbarControlForeground": "oklch(0.950945 0.013238 262.379)",
-    "toolbarControlHover": "oklch(0.378329 0.018934 263.383)",
-    "surface": "oklch(0.216361 0.009108 255.612)",
-    "surfaceRaised": "oklch(0.216361 0.009108 255.612)",
-    "surfaceOverlay": "oklch(0.216361 0.009108 255.612)",
-    "text": "oklch(0.720009 0.022258 261.751)",
+    "toolbarControlHover": "oklch(0.38 0.014 270.883)",
+    "surface": "oklch(0.265 0.011 270.883)",
+    "surfaceRaised": "oklch(0.264943 0.011551 270.952)",
+    "surfaceOverlay": "oklch(0.264943 0.011551 270.952)",
+    "text": "oklch(0.857605 0.000000 0)",
     "textMuted": "oklch(0.588829 0.016367 264.442)",
-    "border": "oklch(0.323455 0.019661 260.647)",
-    "input": "oklch(0.288329 0.011834 263.383)",
+    "border": "oklch(0.32 0.012 270.883)",
+    "input": "oklch(0.285450 0.011329 270.998)",
     "focus": "oklch(0.620803 0.185159 261.959)",
     "accent": "oklch(0.620803 0.185159 261.959)",
-    "accentForeground": "oklch(0 0 0)",
-    "secondary": "oklch(0.338329 0.026895 263.383)",
+    "accentForeground": "oklch(0.950945 0.013238 262.379)",
+    "secondary": "oklch(0.34 0.013 270.883)",
     "secondaryForeground": "oklch(0.95 0.013447 263.383)",
-    "muted": "oklch(0.298329 0.018826 263.383)",
-    "mutedForeground": "oklch(0.588829 0.016367 264.442)",
+    "muted": "oklch(0.369584 0.028366 271.379)",
+    "mutedForeground": "oklch(0.857605 0.000000 0)",
     "placeholder": "oklch(0.588829 0.016367 264.442)",
     "secondaryLabel": "oklch(0.588829 0.016367 264.442)",
     "iconMuted": "oklch(0.588829 0.016367 264.442)",
@@ -35,32 +35,32 @@
     "warning": "oklch(0.751409 0.16101 46.762)",
     "warningForeground": "oklch(0.829017 0.171221 81.038)",
     "warningSurface": "oklch(0.329112 0.038055 77.237)",
-    "update": "oklch(0.318722 0.053789 263.383)",
+    "update": "oklch(0.620803 0.185159 261.959)",
     "updateForeground": "oklch(0.95 0.013447 263.383)",
-    "updateSurface": "oklch(0.378329 0.029584 263.383)",
-    "accentSurface": "oklch(0.414377 0.07631 261.759)",
+    "updateSurface": "oklch(0.38 0.014 270.883)",
+    "accentSurface": "oklch(0.4 0.035 270.883)",
     "accentSurfaceForeground": "oklch(0.95 0.013447 263.383)",
-    "messageSurface": "oklch(0.414377 0.07631 261.759)",
-    "messageForeground": "oklch(0.990339 0.008411 325.64)",
+    "messageSurface": "oklch(0.338355 0.023519 271.676)",
+    "messageForeground": "oklch(0.950945 0.013238 262.379)",
     "messageAction": "oklch(0.620803 0.185159 261.959)",
-    "messageActionForeground": "oklch(0.222003 0.03479 328.979)",
+    "messageActionForeground": "oklch(0.950945 0.013238 262.379)",
     "messageActionHover": "oklch(0.662684 0.162265 262.259)",
     "codeBackground": "oklch(0.239802 0.011855 270.883)",
-    "codeForeground": "oklch(0.990339 0.008411 325.64)",
+    "codeForeground": "oklch(0.950945 0.013238 262.379)",
     "searchMatchBackground": "oklch(0.386344 0.05956 261.473)",
-    "searchMatchForeground": "oklch(0.990339 0.008411 325.64)",
+    "searchMatchForeground": "oklch(0.950945 0.013238 262.379)",
     "searchMatchActiveBackground": "oklch(0.949866 0.207461 110.068)",
     "searchMatchActiveForeground": "oklch(0.222003 0.03479 328.979)",
-    "sidebar": "oklch(0.216839 0.010853 260.675)",
-    "sidebarForeground": "oklch(0.990339 0.008411 325.64)",
+    "sidebar": "oklch(0.264943 0.011551 270.952)",
+    "sidebarForeground": "oklch(0.857605 0.000000 0)",
     "sidebarMutedForeground": "oklch(0.588829 0.016367 264.442)",
-    "sidebarControlSurface": "oklch(0.338329 0.017751 263.383)",
-    "sidebarRowHover": "oklch(0.31912 0.04556 262.54)",
-    "sidebarRowActive": "oklch(0.377314 0.064115 262.533)",
-    "sidebarRowSelected": "oklch(0.415011 0.075861 262.507)",
-    "sidebarBorder": "oklch(0.323455 0.019661 260.647)",
-    "terminalBackground": "oklch(0.216839 0.010853 260.675)",
-    "terminalForeground": "oklch(0.990339 0.008411 325.64)",
+    "sidebarControlSurface": "oklch(0.369584 0.028366 271.379)",
+    "sidebarRowHover": "oklch(0.285 0.012 270.883)",
+    "sidebarRowActive": "oklch(0.34 0.023 270.883)",
+    "sidebarRowSelected": "oklch(0.37 0.028 270.883)",
+    "sidebarBorder": "oklch(0.32 0.012 270.883)",
+    "terminalBackground": "oklch(0.22 0.009 270.883)",
+    "terminalForeground": "oklch(0.857605 0.000000 0)",
     "terminalCursor": "oklch(0.765809 0.14198 36.926)",
     "terminalSelection": "oklch(0.367125 0.081238 262.243)",
     "terminalScrollbar": "oklch(0.574904 0.007577 289.476)",
@@ -107,10 +107,10 @@
         "font_weight": 400
       },
       "constant": {
-        "color": "#c57bdb"
+        "color": "#ff9070"
       },
       "constant.builtin": {
-        "color": "#c57bdb"
+        "color": "#cf68e1"
       },
       "boolean": {
         "color": "#cf68e1",
@@ -118,7 +118,7 @@
         "font_weight": 400
       },
       "keyword": {
-        "color": "#cf68e1",
+        "color": "#56b7c3",
         "font_style": "normal",
         "font_weight": 400
       },
@@ -178,7 +178,7 @@
         "font_weight": 400
       },
       "type.builtin": {
-        "color": "#ff6ab3",
+        "color": "#56b7c3",
         "font_style": "normal",
         "font_weight": 400
       },
@@ -198,12 +198,12 @@
         "font_weight": 400
       },
       "variable.special": {
-        "color": "#b0b7c3",
+        "color": "#d0d0d0",
         "font_style": "normal",
         "font_weight": 400
       },
       "variable.builtin": {
-        "color": "#b0b7c3",
+        "color": "#d0d0d0",
         "font_style": "normal",
         "font_weight": 400
       },
@@ -256,7 +256,7 @@
         "font_weight": 400
       },
       "text.jsx": {
-        "color": "#8792aa",
+        "color": "#8f9fbb",
         "font_style": "normal",
         "font_weight": 400
       },
@@ -271,7 +271,7 @@
         "font_weight": 400
       },
       "punctuation.bracket": {
-        "color": "#7b8598",
+        "color": "#8792aa",
         "font_style": "normal",
         "font_weight": 400
       },
@@ -286,17 +286,17 @@
         "font_weight": 400
       },
       "punctuation.delimiter": {
-        "color": "#79859d",
+        "color": "#8792aa",
         "font_style": "normal",
         "font_weight": 400
       },
       "punctuation.delimiter.html": {
-        "color": "#79859d",
+        "color": "#8792aa",
         "font_style": "normal",
         "font_weight": 400
       },
       "punctuation.delimiter.jsx": {
-        "color": "#79859d",
+        "color": "#8792aa",
         "font_style": "normal",
         "font_weight": 400
       },
@@ -331,7 +331,7 @@
         "font_weight": 400
       },
       "emphasis": {
-        "color": "#c57bdb",
+        "color": "#cf68e1",
         "font_style": "italic"
       },
       "title": {
@@ -360,7 +360,7 @@
         "font_weight": 400
       },
       "enum": {
-        "color": "#b0b7c3",
+        "color": "#8f9fbb",
         "font_style": "normal",
         "font_weight": 400
       },
@@ -378,29 +378,29 @@
         "font_style": "italic"
       },
       "punctuation.list_marker": {
-        "color": "#7b8598"
+        "color": "#8792aa"
       },
       "punctuation.markup": {
-        "color": "#7b8598"
+        "color": "#8792aa"
       },
       "punctuation.special": {
-        "color": "#7b8598"
+        "color": "#8792aa"
       },
       "emphasis.strong": {
         "color": "#e4bf7f",
         "font_weight": 700
       },
       "primary": {
-        "color": "#9da5b3"
+        "color": "#8f9fbb"
       },
       "foreground": {
-        "color": "#9da5b3"
+        "color": "#8f9fbb"
       },
       "background": {
         "color": "#1c1f24"
       },
       "punctuation": {
-        "color": "#7b8598"
+        "color": "#8792aa"
       },
       "text.literal": {
         "color": "#98c379"
