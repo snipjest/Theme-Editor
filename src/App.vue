@@ -1,9 +1,16 @@
 <script setup>
 import { computed, nextTick, ref, shallowRef, watch } from 'vue'
-import defaultTheme from '../themes/eva-dark-custom.json'
 import ThemeImport from './components/ThemeImport.vue'
 import ThemePreview from './components/ThemePreview.vue'
 import TokenPanel from './components/TokenPanel.vue'
+import { readChatFontSizes, writeChatFontCss } from './chatTypography.js'
+import {
+  defaultProjectColors,
+  hasProjectSurface,
+  projectColorProperties,
+  readProjectColors,
+  writeProjectCss,
+} from './projectAppearance.js'
 import {
   groupTokens,
   isSyntax,
@@ -14,7 +21,7 @@ import {
   toOklch,
   validateTheme,
 } from './theme.js'
-import { readLibrary, saveLibrary } from './themeLibrary.js'
+import { defaultTheme, readLibrary, saveLibrary } from './themeLibrary.js'
 
 const library = shallowRef(readLibrary())
 const original = computed(
@@ -23,6 +30,13 @@ const original = computed(
 )
 const colors = ref(structuredClone(original.value?.colors ?? {}))
 const syntax = ref(structuredClone(original.value?.syntax))
+const savedProjectColors = computed(() =>
+  readProjectColors(original.value?.css, original.value?.appearance),
+)
+const projectColors = ref({ ...savedProjectColors.value })
+const savedChatFontSizes = computed(() => readChatFontSizes(original.value?.css))
+const chatFontSizes = ref({ ...savedChatFontSizes.value })
+const chatCss = computed(() => writeChatFontCss(original.value?.css, chatFontSizes.value))
 const branch = ref(initialBranch(original.value))
 const search = ref('')
 const scope = ref('all')
@@ -46,7 +60,22 @@ const codeForeground = computed(
     colors.value.text ??
     defaultTheme.colors.codeForeground,
 )
-const groups = computed(() => groupTokens(colors.value, activeSyntax.value))
+const solidProjectSurface = computed(
+  () =>
+    hasProjectSurface(original.value?.css) ||
+    colors.value.surfaceOverlay !== original.value?.colors.surfaceOverlay,
+)
+const uiColors = computed(() => ({
+  ...colors.value,
+  ...defaultProjectColors(
+    original.value?.appearance,
+    colors.value.surfaceOverlay ?? defaultTheme.colors.surfaceOverlay,
+    colors.value.canvas ?? defaultTheme.colors.canvas,
+    solidProjectSurface.value,
+  ),
+  ...projectColors.value,
+}))
+const groups = computed(() => groupTokens(uiColors.value, activeSyntax.value))
 const syntaxCount = computed(() =>
   branches.value.reduce(
     (sum, mode) => sum + Object.keys(syntax.value[mode]).length,
@@ -55,7 +84,7 @@ const syntaxCount = computed(() =>
 )
 
 const allColors = computed(() => ({
-  ...colors.value,
+  ...uiColors.value,
   ...Object.fromEntries(
     Object.entries(activeSyntax.value).map(([key, token]) => [
       'syntax:' + key,
@@ -74,24 +103,39 @@ const changed = computed(
       ),
     ),
 )
+const hasEdits = computed(
+  () =>
+    !!original.value &&
+    (JSON.stringify(colors.value) !== JSON.stringify(original.value.colors) ||
+      JSON.stringify(syntax.value) !== JSON.stringify(original.value.syntax) ||
+      chatCss.value !== original.value.css ||
+      Object.keys(projectColorProperties).some((token) => changed.value.has(token))),
+)
 
 watch(branch, () => {
   if (isSyntax(selected.value)) selected.value = ''
 })
 
 function initialColor(token) {
+  if (Object.hasOwn(projectColorProperties, token)) return savedProjectColors.value[token]
   return isSyntax(token)
     ? originalSyntax.value[tokenKey(token)].color
     : original.value.colors[token]
 }
 
 function currentColor(token) {
+  if (Object.hasOwn(projectColorProperties, token)) return projectColors.value[token]
   return isSyntax(token)
     ? activeSyntax.value[tokenKey(token)].color
     : colors.value[token]
 }
 
 function assign(token, color) {
+  if (Object.hasOwn(projectColorProperties, token)) {
+    if (color === undefined) delete projectColors.value[token]
+    else projectColors.value[token] = color
+    return
+  }
   if (!isSyntax(token)) {
     colors.value[token] = color
     return
@@ -110,7 +154,7 @@ function editColor(token, hex) {
     assign(token, baseline)
     return
   }
-  const color = isSyntax(token) ? hex : toOklch(hex)
+  const color = isSyntax(token) || Object.hasOwn(projectColorProperties, token) ? hex : toOklch(hex)
   assign(token, color)
 }
 
@@ -140,12 +184,14 @@ function changeTab(tab) {
 function resetState() {
   colors.value = structuredClone(original.value?.colors ?? {})
   syntax.value = structuredClone(original.value?.syntax)
+  projectColors.value = { ...savedProjectColors.value }
+  chatFontSizes.value = { ...savedChatFontSizes.value }
 }
 
 function resetAll() {
-  if (!window.confirm('Вернуть исходные цвета загруженной темы?')) return
+  if (!window.confirm('Вернуть сохранённые настройки текущей темы?')) return
   resetState()
-  status.value = 'Исходные цвета восстановлены.'
+  status.value = 'Сохранённые настройки восстановлены.'
 }
 
 function initialBranch(theme) {
@@ -157,18 +203,9 @@ function initialBranch(theme) {
     : (modes[0] ?? theme.appearance)
 }
 
-function hasEdits() {
-  if (!original.value) return false
-
-  return (
-    JSON.stringify(colors.value) !== JSON.stringify(original.value.colors) ||
-    JSON.stringify(syntax.value) !== JSON.stringify(original.value.syntax)
-  )
-}
-
 function confirmSwitch() {
   return (
-    !hasEdits() ||
+    !hasEdits.value ||
     window.confirm(
       'При смене темы несохранённые изменения будут потеряны. Продолжить?',
     )
@@ -218,7 +255,7 @@ function removeTheme(id, theme) {
   const { themes, activeId } = library.value
   const isActive = id === activeId
   const warning =
-    isActive && hasEdits() ? ' Несохранённые изменения будут потеряны.' : ''
+    isActive && hasEdits.value ? ' Несохранённые изменения будут потеряны.' : ''
   if (!window.confirm('Удалить тему «' + themeName(theme) + '»?' + warning)) return
 
   const remaining = themes.filter((entry) => entry.id !== id)
@@ -227,13 +264,39 @@ function removeTheme(id, theme) {
 }
 
 function output() {
+  const css = writeProjectCss(chatCss.value, {
+    colors: projectColors.value,
+    solidSurface: solidProjectSurface.value,
+    appearance: original.value.appearance,
+  })
   return (
     JSON.stringify(
-      { ...original.value, colors: colors.value, syntax: syntax.value },
+      { ...original.value, colors: colors.value, syntax: syntax.value, css },
       null,
       2,
     ) + '\n'
   )
+}
+
+function saveTheme() {
+  if (!hasEdits.value) return
+
+  const { themes, activeId } = library.value
+  const theme = JSON.parse(output())
+  const updatedLibrary = {
+    themes: themes.map((entry) =>
+      entry.id === activeId ? { ...entry, theme } : entry,
+    ),
+    activeId,
+  }
+  if (!saveLibrary(updatedLibrary)) {
+    status.value = 'Не удалось сохранить тему в браузере. Правки остались в редакторе.'
+    return
+  }
+
+  library.value = updatedLibrary
+  storageFailed.value = false
+  status.value = 'Тема сохранена.'
 }
 
 async function copyTheme() {
@@ -288,7 +351,7 @@ function downloadTheme() {
       <h1 v-else>Theme Editor</h1>
       <div v-if="original" class="sub">
         T3 Code · {{ original.appearance }} ·
-        {{ Object.keys(colors).length }} UI + {{ syntaxCount }} токенов
+        {{ Object.keys(uiColors).length }} UI + {{ syntaxCount }} токенов
         синтаксиса
       </div>
     </div>
@@ -300,7 +363,10 @@ function downloadTheme() {
       <template v-if="original">
         <button @click="resetAll">Сбросить всё</button>
         <button @click="copyTheme">Копировать JSON</button>
-        <button class="primary" @click="downloadTheme">Скачать JSON</button>
+        <button @click="downloadTheme">Скачать JSON</button>
+        <button class="primary" :disabled="!hasEdits" @click="saveTheme">
+          Сохранить
+        </button>
       </template>
     </div>
   </header>
@@ -326,8 +392,12 @@ function downloadTheme() {
       @reset="resetColor"
     />
     <ThemePreview
+      v-model:chat-font-sizes="chatFontSizes"
       :colors="colors"
       :syntax="activeSyntax"
+      :appearance="original.appearance"
+      :project-colors="projectColors"
+      :solid-project-surface="solidProjectSurface"
       :branch="branch"
       :name="name"
       :status="status"

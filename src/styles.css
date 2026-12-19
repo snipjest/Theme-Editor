@@ -19,7 +19,8 @@ button {
   cursor: pointer;
 }
 button,
-input[type='text'] {
+input[type='text'],
+input[type='number'] {
   border: 1px solid #373b44;
   background: #24272e;
   color: #e0e3e9;
@@ -33,6 +34,10 @@ button.primary {
   background: #486ca0;
   border-color: #587db1;
   color: white;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
 }
 button:focus-visible,
 input:focus-visible {
@@ -199,6 +204,38 @@ aside {
   background: #3a4659;
   border-color: #6b83a6;
 }
+.chat-font-settings {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 8px 12px 10px;
+  border: 1px solid #32353d;
+  border-radius: 8px;
+}
+.chat-font-settings legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+.chat-font-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 8px 12px;
+}
+.chat-font-fields label {
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  font-size: 12px;
+}
+.chat-font-fields input {
+  width: 100%;
+  padding: 5px 8px;
+}
+.chat-font-fields input:invalid {
+  border-color: #e66;
+}
+.chat-font-settings .sub {
+  margin: 6px 0 0;
+}
 .app {
   background: var(--canvas);
   color: var(--text);
@@ -318,6 +355,25 @@ aside {
   flex: 1;
   min-width: 0;
 }
+.chat-screen {
+  container-type: inline-size;
+}
+.chat-preview-layout {
+  display: grid;
+  align-items: start;
+  gap: 18px;
+}
+.conversation {
+  min-width: 0;
+}
+@container (min-width: 38rem) {
+  .chat-preview-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(222px, 36%, 270px);
+  }
+  .conversation {
+    grid-area: 1 / 1;
+  }
+}
 .message {
   margin: 2px 0 20px auto;
   background: var(--messageSurface);
@@ -327,6 +383,7 @@ aside {
   max-width: 84%;
   width: fit-content;
   overflow-wrap: anywhere;
+  font-size: var(--theme-editor-chat-user-size, inherit);
 }
 .message-quote {
   margin: 0 0 10px;
@@ -342,11 +399,69 @@ aside {
   padding: 1px 2px;
   box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent);
 }
+.chat-attachment,
+.chat-file,
+.chat-tool summary,
+.chat-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.chat-attachment {
+  width: fit-content;
+  margin-top: 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surfaceRaised);
+  color: var(--text);
+  font-size: 12px;
+}
+.chat-icon {
+  color: var(--iconMuted);
+  font-family: ui-monospace, monospace;
+}
+.chat-tool summary {
+  cursor: pointer;
+}
+.chat-tool summary::after {
+  content: '▸';
+  margin-inline-start: auto;
+  color: var(--iconMuted);
+}
+.chat-tool[open] summary::after {
+  content: '▾';
+}
+.chat-tool-output {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: var(--terminalBackground);
+  color: var(--terminalForeground);
+  overflow-wrap: anywhere;
+}
+.chat-diff-counts {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+  font-family: ui-monospace, monospace;
+}
+.chat-warning {
+  background: var(--warningSurface);
+  color: var(--warningForeground);
+}
+.chat-warning > span:first-child {
+  color: var(--warning);
+  margin-inline-end: 5px;
+}
 .answer {
   font-size: 13px;
 }
 .answer p {
   margin: 12px 0;
+  font-size: var(--theme-editor-chat-assistant-size, inherit);
+  overflow-wrap: anywhere;
 }
 .code {
   background: var(--codeBackground);
@@ -376,12 +491,18 @@ aside {
     SFMono-Regular,
     monospace;
 }
+.chat-screen .code pre {
+  font-size: var(--theme-editor-chat-code-size, 12px);
+}
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 10px;
   border-radius: 7px;
   margin: 8px 0;
+}
+.chat-file {
+  background: var(--muted);
 }
 .composer {
   background: var(--surfaceRaised);
@@ -393,6 +514,10 @@ aside {
 .composer .placeholder {
   color: var(--placeholder);
   min-height: 40px;
+}
+.composer .chat-prompt {
+  font-size: var(--theme-editor-chat-composer-size, inherit);
+  overflow-wrap: anywhere;
 }
 .composer-bar {
   display: flex;

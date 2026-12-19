@@ -1,16 +1,16 @@
 export const groups = [
   [
     'Основные поверхности',
-    ['canvas', 'chrome', 'surface', 'surfaceRaised', 'surfaceOverlay'],
+    ['canvas', 'chrome', 'surface', 'surfaceRaised', 'surfaceOverlay', 'muted'],
     true,
   ],
+  ['Карточка проекта', ['css:projectHover', 'css:projectRowHover', 'css:projectMenuOpen'], true],
   [
     'Текст и разделители',
     [
       'text',
       'textMuted',
       'border',
-      'muted',
       'mutedForeground',
       'placeholder',
       'secondaryLabel',
@@ -109,7 +109,10 @@ export const labels = {
   chrome: 'Фон оболочки',
   surface: 'Поверхность / карточка',
   surfaceRaised: 'Приподнятая поверхность',
-  surfaceOverlay: 'Модальные окна',
+  surfaceOverlay: 'Модальные окна и карточка проекта',
+  'css:projectHover': 'Наведение на активную часть',
+  'css:projectRowHover': 'Соседняя часть при наведении',
+  'css:projectMenuOpen': 'Кнопка при открытом меню',
   text: 'Основной текст',
   textMuted: 'Второстепенный текст',
   border: 'Границы',

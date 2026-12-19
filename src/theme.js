@@ -9,7 +9,7 @@ import {
 export const hexPattern = /^#[\da-f]{6}$/i
 const syntaxHexPattern = /^#[\da-f]{6}(?:[\da-f]{2})?$/i
 export const isSyntax = (token) => token.startsWith('syntax:')
-export const tokenKey = (token) => (isSyntax(token) ? token.slice(7) : token)
+export const tokenKey = (token) => token.replace(/^(?:syntax|css):/, '')
 
 export function tokenLabel(token) {
   if (!isSyntax(token))

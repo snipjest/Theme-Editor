@@ -1,7 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import original from '../../themes/eva-dark-custom.json'
-import graphite from '../../themes/eva-dark-custom-graphite.json'
+import { defaultTheme } from '../themeLibrary.js'
 
 const props = defineProps({
   load: { type: Function, required: true },
@@ -85,8 +84,7 @@ defineExpose({ open })
   >
     <h2 id="import-title">Импорт темы T3 Code</h2>
     <div class="sub">
-      Выбери JSON, перетащи его сюда или вставь содержимое. После импорта сброс
-      будет возвращать цвета загруженной темы.
+      Выбери JSON, перетащи его сюда или вставь содержимое.
     </div>
     <button
       class="dropzone"
@@ -111,10 +109,9 @@ defineExpose({ open })
       aria-label="JSON темы"
       @input="request += 1"
     ></textarea>
-    <div class="sub">Встроенные темы</div>
+    <div class="sub">Встроенная тема</div>
     <div class="actions presets">
-      <button @click="apply(() => original)">Eva Dark Custom</button>
-      <button @click="apply(() => graphite)">Graphite</button>
+      <button @click="apply(() => defaultTheme)">{{ defaultTheme.name }}</button>
     </div>
     <div class="import-error" role="alert">{{ error }}</div>
     <div class="actions">

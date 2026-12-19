@@ -1,15 +1,23 @@
-import defaultTheme from '../themes/eva-dark-custom.json'
-import graphite from '../themes/eva-dark-custom-graphite.json'
+import defaultTheme from '../themes/basna-dark-graphite.json'
 import { validateTheme } from './theme.js'
+
+export { defaultTheme }
 
 const storageKey = 'theme-editor.library'
 const initialLibrary = {
-  themes: [
-    { id: 1, theme: defaultTheme },
-    { id: 2, theme: graphite },
-  ],
+  themes: [{ id: 1, theme: defaultTheme }],
   activeId: 1,
 }
+
+const previousDefaultJson = JSON.stringify({
+  ...defaultTheme,
+  css: undefined,
+  colors: {
+    ...defaultTheme.colors,
+    surfaceOverlay: 'oklch(0.264943 0.011551 270.952)',
+    muted: 'oklch(0.369584 0.028366 271.379)',
+  },
+})
 
 export function readLibrary() {
   try {
@@ -26,7 +34,11 @@ export function readLibrary() {
     }
 
     return {
-      themes: saved.themes,
+      themes: saved.themes.map((entry) =>
+        JSON.stringify(entry.theme) === previousDefaultJson
+          ? { ...entry, theme: defaultTheme }
+          : entry,
+      ),
       activeId: ids.has(saved.activeId)
         ? saved.activeId
         : (saved.themes[0]?.id ?? null),

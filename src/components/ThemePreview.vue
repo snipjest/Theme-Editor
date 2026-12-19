@@ -1,19 +1,24 @@
 <script setup>
 import { computed, ref } from 'vue'
-import original from '../../themes/eva-dark-custom.json'
-import { chatExample } from '../data/examples.js'
+import { chatFontSizeLabels, chatFontSizeLimits, chatFontSizeStyle } from '../chatTypography.js'
+import { projectColorProperties } from '../projectAppearance.js'
+import { defaultTheme } from '../themeLibrary.js'
 import { isSyntax, tokenLabel } from '../theme.js'
-import SyntaxPiece from './SyntaxPiece.vue'
+import ChatPreview from './ChatPreview.vue'
 import SyntaxPreview from './SyntaxPreview.vue'
 
 const props = defineProps({
   colors: { type: Object, required: true },
   syntax: { type: Object, required: true },
+  appearance: { type: String, required: true },
+  projectColors: { type: Object, required: true },
+  solidProjectSurface: Boolean,
   branch: { type: String, required: true },
   name: { type: String, required: true },
   status: { type: String, required: true },
 })
 const emit = defineEmits(['select', 'change-tab', 'toggle-picking'])
+const chatFontSizes = defineModel('chatFontSizes', { type: Object, required: true })
 
 const tabs = {
   chat: 'Чат',
@@ -42,11 +47,15 @@ const swatches = computed(() =>
   swatchKeys.filter((key) => Object.hasOwn(props.colors, key)),
 )
 const previewStyle = computed(() => {
-  const palette = { ...original.colors, ...props.colors }
+  const palette = { ...defaultTheme.colors, ...props.colors }
   return {
     ...Object.fromEntries(
       Object.entries(palette).map(([key, color]) => ['--' + key, color]),
     ),
+    ...Object.fromEntries(
+      Object.entries(props.projectColors).map(([key, color]) => [projectColorProperties[key], color]),
+    ),
+    ...chatFontSizeStyle(chatFontSizes.value),
     '--syntax-background':
       props.syntax.background?.color ?? palette.codeBackground,
     '--syntax-foreground':
@@ -54,9 +63,18 @@ const previewStyle = computed(() => {
     '--syntax-fallback':
       props.colors.codeForeground ??
       props.colors.text ??
-      original.colors.codeForeground,
+      defaultTheme.colors.codeForeground,
   }
 })
+
+function updateChatFontSize(key, { currentTarget: input }) {
+  if (!input.validity.valid) return
+
+  const sizes = { ...chatFontSizes.value }
+  if (input.value === '') delete sizes[key]
+  else sizes[key] = input.valueAsNumber
+  chatFontSizes.value = sizes
+}
 
 function showTab(nextTab) {
   tab.value = nextTab
@@ -75,6 +93,7 @@ function pickToken(event) {
   const token = target.dataset.role
   if (picking.value || isSyntax(token)) {
     event.preventDefault()
+    if (picking.value) event.stopPropagation()
     emit('select', token)
   }
 }
@@ -108,11 +127,33 @@ function pickToken(event) {
       </div>
     </div>
 
+    <fieldset v-if="tab === 'chat'" class="chat-font-settings">
+      <legend>Размер шрифта в чате</legend>
+      <div class="chat-font-fields">
+        <label v-for="(label, key) in chatFontSizeLabels" :key="key">
+          {{ label }}
+          <input
+            type="number"
+            :min="chatFontSizeLimits.min"
+            :max="chatFontSizeLimits.max"
+            :value="chatFontSizes[key] ?? ''"
+            placeholder="Авто"
+            aria-describedby="chat-font-note"
+            @input="updateChatFontSize(key, $event)"
+            @blur="$event.currentTarget.value = chatFontSizes[key] ?? ''"
+          />
+        </label>
+      </div>
+      <p id="chat-font-note" class="sub">
+        Размеры в пикселях. Очисти поле, чтобы вернуть размер по умолчанию.
+      </p>
+    </fieldset>
+
     <div
       class="app"
       :class="{ pick: picking }"
       :style="previewStyle"
-      @click="pickToken"
+      @click.capture="pickToken"
     >
       <div class="toolbar" data-role="toolbar">
         <span class="dots"><i></i><i></i><i></i></span>
@@ -154,59 +195,12 @@ function pickToken(event) {
             <button class="secondary" data-role="secondary">Changes 3</button>
           </div>
 
-          <div v-show="tab === 'chat'" class="screen" id="chat">
-            <div class="message" data-role="messageSurface">
-              <span data-role="messageForeground"
-                >Скорректируй палитру интерфейса, сохрани подсветку кода.</span
-              >
-            </div>
-            <div class="message quoted-message" data-role="messageSurface">
-              <blockquote class="message-quote" data-role="surface">
-                <span data-role="textMuted"
-                  >… публичный репозиторий snipjest/<mark
-                    data-role="surfaceRaised"
-                    ><span data-role="text">eva-dark-editor</span></mark
-                  >
-                  с автоматическим деплоем на Git…</span
-                >
-              </blockquote>
-              <span data-role="messageForeground"
-                >название будет Theme Editor</span
-              >
-            </div>
-            <div class="answer" data-role="text">
-              <span class="muted" data-role="textMuted">✧ Codex · 12s</span>
-              <p>Обновлю базовые цвета и сохраню текущую структуру темы.</p>
-              <div class="card" data-role="surface">
-                ⌄ <strong>Updated theme.ts</strong>
-                <span class="tag" data-role="muted">2 edits</span>
-              </div>
-              <div class="code" data-role="codeBackground">
-                <div class="code-head" data-role="surfaceRaised">
-                  theme.ts <span class="spacer"></span>Copy
-                </div>
-                <pre
-                  data-role="codeForeground"
-                ><template v-for="(line, row) in chatExample" :key="row"><SyntaxPiece
-                  v-for="([token, text], part) in line"
-                  :key="part"
-                  :token="token"
-                  :text="text"
-                  :style-token="syntax[token]"
-                />{{ row < chatExample.length - 1 ? '\n' : '' }}</template></pre>
-              </div>
-              <button class="message-action" data-role="messageAction">
-                Apply changes
-              </button>
-              {{ ' '
-              }}<button class="secondary" data-role="secondary">
-                Review diff
-              </button>
-              <p class="muted" data-role="textMuted">
-                ✓ Completed · 3 files changed
-              </p>
-            </div>
-          </div>
+          <ChatPreview
+            v-show="tab === 'chat'"
+            :syntax="syntax"
+            :appearance="appearance"
+            :solid-project-surface="solidProjectSurface"
+          />
 
           <div v-show="tab === 'settings'" class="screen" id="settings">
             <strong>Appearance</strong>
@@ -331,7 +325,11 @@ function pickToken(event) {
           </div>
 
           <div v-show="tab !== 'syntax'" class="composer" data-role="input">
-            <div class="placeholder" data-role="placeholder">Ask anything…</div>
+            <div
+              class="placeholder"
+              :class="{ 'chat-prompt': tab === 'chat' }"
+              data-role="placeholder"
+            >Ask anything…</div>
             <div class="composer-bar">
               <span style="color: var(--iconMuted)" data-role="iconMuted"
                 >＋</span
@@ -361,10 +359,8 @@ function pickToken(event) {
       ></button>
     </div>
     <div class="note">
-      Предпросмотр воспроизводит внешний вид T3 Code. Для редких состояний
-      используй вкладки и список токенов. Неизменённые значения OKLCH, исходные
-      стили шрифта и остальные поля JSON сохраняются. Примеры кода размечены
-      вручную.
+      Неизменённые значения OKLCH, исходные стили шрифта и остальные поля JSON
+      сохраняются. Примеры кода размечены вручную.
     </div>
     <div class="note preview-status" role="status">{{ status }}</div>
   </section>

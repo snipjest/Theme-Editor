@@ -1628,7 +1628,7 @@ export const chatExample = [
     ['', '  '],
     ['property', 'name'],
     ['', ': '],
-    ['string', "'Eva Dark Custom'"],
+    ['string', "'Basna Dark - Graphite'"],
     ['', ','],
   ],
   [
