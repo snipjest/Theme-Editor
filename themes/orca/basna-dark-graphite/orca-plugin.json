@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "id": "basna-dark-graphite",
+  "name": "Basna Dark — Graphite",
+  "version": "1.0.0",
+  "description": "Basna Dark — Graphite for Orca: interface, chat, diff, syntax highlighting and terminal palette.",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "basna-dark-graphite",
+        "title": "Basna Dark — Graphite",
+        "path": "themes/basna-dark-graphite.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "basna-dark-graphite-terminal",
+        "title": "Basna Dark — Graphite",
+        "path": "terminal/basna-dark-graphite.json"
+      }
+    ]
+  },
+  "capabilities": []
+}
