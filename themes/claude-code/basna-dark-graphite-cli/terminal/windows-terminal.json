@@ -1,0 +1,23 @@
+{
+  "name": "Basna Dark Graphite CLI",
+  "background": "#191a1f",
+  "foreground": "#d0d0d0",
+  "cursorColor": "#ff9070",
+  "selectionBackground": "#273e6a",
+  "black": "#2e3136",
+  "brightBlack": "#676e95",
+  "red": "#e06c75",
+  "brightRed": "#f14c4c",
+  "green": "#98c379",
+  "brightGreen": "#4ec150",
+  "yellow": "#e4bf7f",
+  "brightYellow": "#ffb900",
+  "blue": "#6495ee",
+  "brightBlue": "#84a7e5",
+  "purple": "#a78cfa",
+  "brightPurple": "#cf68e1",
+  "cyan": "#56b7c3",
+  "brightCyan": "#74c2ce",
+  "white": "#d0d0d0",
+  "brightWhite": "#eaeff8"
+}

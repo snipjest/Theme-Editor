@@ -1,0 +1,32 @@
+# Basna Dark Graphite CLI
+[colors.primary]
+background = "#191a1f"
+foreground = "#d0d0d0"
+
+[colors.cursor]
+cursor = "#ff9070"
+text = "#191a1f"
+
+[colors.selection]
+background = "#273e6a"
+text = "#eaeff8"
+
+[colors.normal]
+black = "#2e3136"
+red = "#e06c75"
+green = "#98c379"
+yellow = "#e4bf7f"
+blue = "#6495ee"
+magenta = "#a78cfa"
+cyan = "#56b7c3"
+white = "#d0d0d0"
+
+[colors.bright]
+black = "#676e95"
+red = "#f14c4c"
+green = "#4ec150"
+yellow = "#ffb900"
+blue = "#84a7e5"
+magenta = "#cf68e1"
+cyan = "#74c2ce"
+white = "#eaeff8"

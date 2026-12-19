@@ -1,0 +1,13 @@
+[colors]
+foreground = "#d0d0d0"
+background = "#191a1f"
+cursor_bg = "#ff9070"
+cursor_border = "#ff9070"
+cursor_fg = "#191a1f"
+selection_bg = "#273e6a"
+selection_fg = "#eaeff8"
+ansi = ["#2e3136", "#e06c75", "#98c379", "#e4bf7f", "#6495ee", "#a78cfa", "#56b7c3", "#d0d0d0"]
+brights = ["#676e95", "#f14c4c", "#4ec150", "#ffb900", "#84a7e5", "#cf68e1", "#74c2ce", "#eaeff8"]
+
+[metadata]
+name = "Basna Dark Graphite CLI"

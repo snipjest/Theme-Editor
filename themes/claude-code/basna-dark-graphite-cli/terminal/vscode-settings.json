@@ -1,0 +1,23 @@
+{
+  "terminal.background": "#191a1f",
+  "terminal.foreground": "#d0d0d0",
+  "terminalCursor.foreground": "#ff9070",
+  "terminal.selectionBackground": "#273e6a",
+  "terminal.selectionForeground": "#eaeff8",
+  "terminal.ansiBlack": "#2e3136",
+  "terminal.ansiRed": "#e06c75",
+  "terminal.ansiGreen": "#98c379",
+  "terminal.ansiYellow": "#e4bf7f",
+  "terminal.ansiBlue": "#6495ee",
+  "terminal.ansiMagenta": "#a78cfa",
+  "terminal.ansiCyan": "#56b7c3",
+  "terminal.ansiWhite": "#d0d0d0",
+  "terminal.ansiBrightBlack": "#676e95",
+  "terminal.ansiBrightRed": "#f14c4c",
+  "terminal.ansiBrightGreen": "#4ec150",
+  "terminal.ansiBrightYellow": "#ffb900",
+  "terminal.ansiBrightBlue": "#84a7e5",
+  "terminal.ansiBrightMagenta": "#cf68e1",
+  "terminal.ansiBrightCyan": "#74c2ce",
+  "terminal.ansiBrightWhite": "#eaeff8"
+}

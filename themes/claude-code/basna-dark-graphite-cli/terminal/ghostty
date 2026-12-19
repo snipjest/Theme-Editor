@@ -1,0 +1,23 @@
+# Basna Dark Graphite CLI
+palette = 0=#2e3136
+palette = 1=#e06c75
+palette = 2=#98c379
+palette = 3=#e4bf7f
+palette = 4=#6495ee
+palette = 5=#a78cfa
+palette = 6=#56b7c3
+palette = 7=#d0d0d0
+palette = 8=#676e95
+palette = 9=#f14c4c
+palette = 10=#4ec150
+palette = 11=#ffb900
+palette = 12=#84a7e5
+palette = 13=#cf68e1
+palette = 14=#74c2ce
+palette = 15=#eaeff8
+background = #191a1f
+foreground = #d0d0d0
+cursor-color = #ff9070
+cursor-text = #191a1f
+selection-background = #273e6a
+selection-foreground = #eaeff8
