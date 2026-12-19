@@ -4,7 +4,7 @@
   "overrides": {
     "claude": "#ff9070",
     "text": "#d0d0d0",
-    "inverseText": "#191a1f",
+    "inverseText": "#1d1f25",
     "inactive": "#757780",
     "subtle": "#303339",
     "suggestion": "#ff9070",

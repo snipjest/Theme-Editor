@@ -1,11 +1,11 @@
 # Basna Dark Graphite CLI
 [colors.primary]
-background = "#191a1f"
+background = "#1d1f25"
 foreground = "#d0d0d0"
 
 [colors.cursor]
 cursor = "#ff9070"
-text = "#191a1f"
+text = "#1d1f25"
 
 [colors.selection]
 background = "#273e6a"
