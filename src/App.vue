@@ -356,6 +356,7 @@ function downloadTheme() {
       </div>
     </div>
     <div class="actions">
+      <a class="home-link" href="../">← Все приложения</a>
       <button aria-haspopup="dialog" @click="libraryDialog.showModal()">
         Темы
       </button>

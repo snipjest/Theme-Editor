@@ -1,6 +1,6 @@
 # Basna Dark — Graphite для Orca
 
-Устанавливаемая тема для Orca Desktop (пакет валидирован в Orca 1.4.310; визуальная загрузка в окне Orca не проверялась): интерфейс, чат, diff, подсветка кода и терминал. Исходник — тема T3 Code v1 `themes/basna-dark-graphite.json` (SHA-256 `629379b5acc021d1671ea945dca827ec6abca06e8dda29baa693a46679fa4a23`).
+Устанавливаемая тема для Orca Desktop (пакет валидирован в Orca 1.4.310; визуальная загрузка в окне Orca не проверялась): интерфейс, чат, diff, подсветка кода и терминал. Исходник — тема T3 Code v1 `themes/t3-code/basna-dark-graphite.json` (SHA-256 `629379b5acc021d1671ea945dca827ec6abca06e8dda29baa693a46679fa4a23`).
 
 ## Установка
 

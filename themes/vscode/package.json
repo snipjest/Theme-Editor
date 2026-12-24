@@ -1,0 +1,28 @@
+{
+  "name": "basna-dark-graphite",
+  "displayName": "basna-dark-graphite",
+  "description": "A dark graphite color theme based on Eva Dark with Basna color customizations.",
+  "version": "1.0.0",
+  "publisher": "basna",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.63.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snipjest/Theme-Editor.git",
+    "directory": "themes/vscode"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "basna-dark-graphite",
+        "uiTheme": "vs-dark",
+        "path": "./basna-dark-graphite-color-theme.json"
+      }
+    ]
+  }
+}

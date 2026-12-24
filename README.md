@@ -1,50 +1,20 @@
-# Theme Editor
+# Basna Dark — Graphite
 
-Theme Editor — универсальный веб-редактор цветовых тем интерфейса и подсветки кода. Изменения сразу видны в предпросмотре чата, настроек, терминала и кода.
+Моя тёмная тема для приложений, которыми пользуюсь. Началась с T3 Code и собственного редактора, затем появились версии для других приложений.
 
-Сейчас редактор импортирует и экспортирует темы в формате T3 Code JSON v1. [Открыть редактор](https://snipjest.github.io/Theme-Editor/)
+[Сайт](https://snipjest.github.io/Theme-Editor/) · [Редактор T3 Code](https://snipjest.github.io/Theme-Editor/editor/)
 
-## Как редактировать тему
+## Приложения
 
-1. Выберите тему в меню **Темы** или откройте **Импорт темы**. В диалоге импорта можно выбрать встроенный пресет, перетащить JSON-файл или вставить JSON текстом.
-2. Найдите нужный цвет в списке токенов или нажмите **Выбрать цвет на экране** и щёлкните по элементу в предпросмотре. Последний сохранённый цвет можно восстановить для отдельного токена или для всей темы.
-3. Нажмите **Сохранить**, чтобы обновить текущую тему в библиотеке редактора.
-4. Для импорта темы в T3 Code используйте **Копировать JSON** или **Скачать JSON**.
+- [T3 Code](themes/t3-code/)
+- [OpenCode](themes/opencode/README.md)
+- [VS Code](themes/vscode/README.md) — самостоятельное расширение на основе Eva Dark с моими цветовыми переопределениями
+- [Zed](themes/zed/)
+- [Warp](themes/warp/)
+- [Orca](themes/orca/basna-dark-graphite/README.md)
+- [Claude Code](themes/claude-code/README.md)
+- [Терминалы](themes/terminal/README.md) — iTerm2, Ghostty, kitty, Alacritty, WezTerm, Windows Terminal и терминал VS Code
 
-Браузер запоминает сохранённые темы и последнюю открытую тему.
+## Для разработки
 
-На вкладке **Чат** можно отдельно настроить размеры шрифта сообщений пользователя, ответов ассистента, блоков кода и поля ввода. Очистите поле, чтобы вернуть размер по умолчанию. Настройки экспортируются в поле `css` темы.
-
-Фон карточки проекта меняется через `surfaceOverlay`. Цвета активной части кнопки, соседней части и состояния открытого меню настраиваются в группе **Карточка проекта** и экспортируются в поле `css` темы T3 Code. В предпросмотре можно открыть меню скриптов и список веток.
-
-## Локальный запуск
-
-Понадобятся Node.js 22.12 или новее в ветке 22 и npm. Установите зависимости и запустите Vite из корня проекта.
-
-```sh
-npm ci
-npm run dev
-```
-
-По умолчанию редактор доступен по адресу [http://localhost:5173/](http://localhost:5173/).
-
-## Темы
-
-При первом запуске редактор открывает встроенную тему [Basna Dark — Graphite](themes/basna-dark-graphite.json).
-
-## Сборка
-
-```sh
-npm run build
-npm run preview
-```
-
-Vite сохраняет сборку в `dist/`. Локальный предпросмотр по умолчанию доступен по адресу [http://localhost:4173/Theme-Editor/](http://localhost:4173/Theme-Editor/).
-
-## Публикация на GitHub Pages
-
-В репозитории `snipjest/Theme-Editor` откройте **Settings → Pages** и выберите **GitHub Actions** в поле **Source**. [Документация GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
-После отправки изменений в `main` workflow **Deploy to GitHub Pages** выполняет `npm ci`, `npm run build` и публикует `dist/`. Для ручной публикации откройте этот workflow на вкладке **Actions**, нажмите **Run workflow** и выберите `main`. [Конфигурация workflow](.github/workflows/deploy.yml)
-
-Адрес сайта — [snipjest.github.io/Theme-Editor/](https://snipjest.github.io/Theme-Editor/). Базовый путь сборки `/Theme-Editor/` совпадает с именем репозитория с учётом регистра.
+[Редактор, локальный запуск и публикация](docs/editor.md) · [Дизайн-система](DESIGN.md)

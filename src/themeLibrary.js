@@ -1,4 +1,4 @@
-import defaultTheme from '../themes/basna-dark-graphite.json'
+import defaultTheme from '../themes/t3-code/basna-dark-graphite.json'
 import { validateTheme } from './theme.js'
 
 export { defaultTheme }

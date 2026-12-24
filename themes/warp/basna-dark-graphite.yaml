@@ -1,0 +1,25 @@
+name: Basna Dark — Graphite
+accent: '#4480f4'
+background: '#191a1f'
+foreground: '#d0d0d0'
+cursor: '#ff9070'
+details: darker
+terminal_colors:
+  normal:
+    black: '#2e3136'
+    red: '#fc3824'
+    green: '#4ec150'
+    yellow: '#e4bf7f'
+    blue: '#4480f4'
+    magenta: '#cf68e1'
+    cyan: '#56b7c3'
+    white: '#d0d0d0'
+  bright:
+    black: '#676e95'
+    red: '#f14c4c'
+    green: '#98c379'
+    yellow: '#ffb900'
+    blue: '#6495ee'
+    magenta: '#ff6ab3'
+    cyan: '#74c2ce'
+    white: '#eaeff8'
